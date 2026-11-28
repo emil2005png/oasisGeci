@@ -4,16 +4,6 @@
  */
 
 document.addEventListener('DOMContentLoaded', () => {
-  // --------------------------------------------------------------------------
-  // 1. Initialize Lucide Icons
-  // --------------------------------------------------------------------------
-  if (window.lucide) {
-    lucide.createIcons();
-  }
-
-  // --------------------------------------------------------------------------
-  // 1.1 HTML Sanitizer Helper for Safe DOM Injection
-  // --------------------------------------------------------------------------
   function escapeHtml(str) {
     if (!str) return '';
     return String(str)
@@ -69,10 +59,12 @@ document.addEventListener('DOMContentLoaded', () => {
   const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
   let releaseDrawerTrap = null;
   let lastActiveElementBeforeDrawer = null;
+  const desktopNavigation = window.matchMedia('(min-width: 768px)');
 
   function openMobileMenu() {
-    if (!mobileDrawer) return;
+    if (!mobileDrawer || !mobileDrawer.inert) return;
     lastActiveElementBeforeDrawer = document.activeElement;
+    mobileDrawer.inert = false;
     mobileDrawer.classList.remove('translate-x-full');
     mobileDrawer.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
@@ -87,7 +79,14 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function closeMobileMenu() {
-    if (!mobileDrawer) return;
+    if (!mobileDrawer || mobileDrawer.inert) return;
+    if (desktopNavigation.matches) {
+      document.querySelector('#navbar nav a')?.focus();
+    } else {
+      lastActiveElementBeforeDrawer?.focus();
+    }
+    lastActiveElementBeforeDrawer = null;
+    mobileDrawer.inert = true;
     mobileDrawer.classList.add('translate-x-full');
     mobileDrawer.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
@@ -98,10 +97,11 @@ document.addEventListener('DOMContentLoaded', () => {
       releaseDrawerTrap();
       releaseDrawerTrap = null;
     }
-    if (lastActiveElementBeforeDrawer) {
-      lastActiveElementBeforeDrawer.focus();
-    }
   }
+
+  desktopNavigation.addEventListener('change', (event) => {
+    if (event.matches) closeMobileMenu();
+  });
 
   if (mobileMenuBtn) mobileMenuBtn.addEventListener('click', openMobileMenu);
   if (mobileDrawerClose) mobileDrawerClose.addEventListener('click', closeMobileMenu);
@@ -327,13 +327,12 @@ document.addEventListener('DOMContentLoaded', () => {
     if (initModalHighlights) {
       initModalHighlights.innerHTML = data.highlights
         .map(h => `<li class="flex items-start gap-2.5 text-sm font-medium text-[#132D46]">
-          <i data-lucide="check-circle-2" class="w-4 h-4 text-[#30AFFF] mt-0.5 shrink-0" aria-hidden="true"></i>
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check-circle-2 w-4 h-4 text-[#30AFFF] mt-0.5 shrink-0" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
           <span>${escapeHtml(h)}</span>
         </li>`)
         .join('');
     }
 
-    if (window.lucide) lucide.createIcons();
 
     initModal.classList.add('active');
     initModal.setAttribute('aria-hidden', 'false');
@@ -930,7 +929,7 @@ document.addEventListener('DOMContentLoaded', () => {
             ${escapeHtml(photo.category)}
           </span>
           <div class="absolute bottom-3 right-3 w-10 h-10 rounded-full bg-white/95 text-[#0B3C5D] flex items-center justify-center shadow-md opacity-90 group-hover:opacity-100 group-hover:scale-110 transition-all">
-            <i data-lucide="maximize-2" class="w-4 h-4" aria-hidden="true"></i>
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-maximize-2 w-4 h-4" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" x2="14" y1="3" y2="10"/><line x1="3" x2="10" y1="21" y2="14"/></svg>
           </div>
         </div>
         <div class="p-5 flex-1 flex flex-col justify-between">
@@ -944,7 +943,6 @@ document.addEventListener('DOMContentLoaded', () => {
       </article>
     `).join('');
 
-    if (window.lucide) lucide.createIcons();
 
     // Attach click and enter/space key listeners
     galleryGrid.querySelectorAll('.gallery-card').forEach((card, idx) => {
@@ -1083,15 +1081,6 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // --------------------------------------------------------------------------
-  // 9. Hero Background Video (self-hosted) — pause under reduced motion
-  // --------------------------------------------------------------------------
-  const heroVideo = document.querySelector('.hero-video');
-  if (heroVideo && prefersReducedMotion) {
-    heroVideo.pause();
-    heroVideo.removeAttribute('autoplay');
-  }
-
-  // --------------------------------------------------------------------------
   // 10. Committee Members Horizontal Carousel (5 Cards Desktop, Loop, Touch)
   // --------------------------------------------------------------------------
   const committeeViewport = document.getElementById('committee-carousel-viewport');
@@ -1103,7 +1092,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const cards = Array.from(committeeTrack.children);
     let currentIndex = 0;
     let autoplayTimer = null;
-    const AUTOPLAY_INTERVAL = 5500;
+    const AUTOPLAY_INTERVAL = 4500;
 
     function getVisibleCount() {
       const width = window.innerWidth;
@@ -1129,7 +1118,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!committeeTrack || !cards.length) return;
       committeeTrack.style.transition =
         smooth && !prefersReducedMotion
-          ? 'transform 0.7s cubic-bezier(0.25, 1, 0.5, 1)'
+          ? 'transform 0.55s cubic-bezier(0.25, 1, 0.5, 1)'
           : 'none';
 
       const maxIndex = getMaxIndex();
@@ -1395,12 +1384,11 @@ document.addEventListener('DOMContentLoaded', () => {
       <article class="photo-slideshow-card" data-slideshow-index="${index}" tabindex="0" role="button" aria-label="View photo ${index + 1}: ${escapeHtml(photo.title)}">
         <img src="${escapeHtml(photo.thumb)}" alt="${escapeHtml(photo.alt)}" width="600" height="450" loading="lazy">
         <div class="slideshow-zoom-pill" aria-hidden="true">
-          <i data-lucide="maximize-2" class="w-4 h-4" aria-hidden="true"></i>
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-maximize-2 w-4 h-4" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" x2="14" y1="3" y2="10"/><line x1="3" x2="10" y1="21" y2="14"/></svg>
         </div>
       </article>
     `).join('');
 
-    if (window.lucide) lucide.createIcons();
 
     // Attach click listeners to cards to open lightbox
     slideshowTrack.querySelectorAll('.photo-slideshow-card').forEach((card, idx) => {
@@ -1419,7 +1407,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const cards = Array.from(slideshowTrack.children);
     let currentIndex = 0;
     let autoplayTimer = null;
-    const SLIDESHOW_INTERVAL = 2500; // Automatically slide every 2.5s
+    const SLIDESHOW_INTERVAL = 2200;
 
     function getVisibleCount() {
       const width = window.innerWidth;
@@ -1445,7 +1433,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!slideshowTrack || !cards.length) return;
       slideshowTrack.style.transition =
         smooth && !prefersReducedMotion
-          ? 'transform 0.6s cubic-bezier(0.25, 1, 0.5, 1)'
+          ? 'transform 0.5s cubic-bezier(0.25, 1, 0.5, 1)'
           : 'none';
 
       const maxIndex = getMaxIndex();
