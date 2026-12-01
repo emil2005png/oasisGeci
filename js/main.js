@@ -6,14 +6,27 @@
 document.addEventListener('DOMContentLoaded', () => {
   document.documentElement.classList.add('js');
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const heroFilm = document.querySelector('.hero-background');
+  const mobileHero = window.matchMedia('(max-width: 767px), (pointer: coarse)');
+  const heroFilm = document.querySelector('video.hero-background');
+  const heroArt = document.getElementById('hero-art');
   const syncFilm = () => {
-    if (!heroFilm) return;
-    if (motion.matches) heroFilm.pause();
-    else heroFilm.play().catch(() => {});
+    if (!heroFilm || !heroArt) return;
+    if (motion.matches || mobileHero.matches) {
+      heroFilm.hidden = true;
+      heroFilm.pause();
+      return;
+    }
+    if (!heroFilm.hasAttribute('src')) heroFilm.src = heroFilm.dataset.src;
+    heroFilm.muted = true;
+    heroFilm.hidden = false;
+    heroFilm.play().catch(() => {
+      heroFilm.hidden = true;
+      heroArt.src = 'images/hands-loop.webp';
+    });
   };
   syncFilm();
   motion.addEventListener('change', syncFilm);
+  mobileHero.addEventListener('change', syncFilm);
 
   function escapeHtml(str) {
     if (!str) return '';
@@ -397,8 +410,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const galleryPhotos = [
     {
       id: 1,
-      thumb: 'https://ik.imagekit.io/qf5fl2l1e/gallery/kaithangu.jpg?tr=w-600,h-400,fo-auto&updatedAt=1794587517217',
-      full: 'https://ik.imagekit.io/qf5fl2l1e/gallery/kaithangu.jpg?tr=f-auto&updatedAt=1794587517217',
+      thumb: 'images/albums/gallery-1-thumb.webp',
+      full: 'images/albums/gallery-1-full.webp',
       title: 'Hrudayathil Ennum - Farewell & Gratitude',
       category: 'Fest',
       alt: 'Oasis team gathering celebrating palliative service at GEC Idukki',
@@ -406,8 +419,8 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     {
       id: 2,
-      thumb: 'https://ik.imagekit.io/qf5fl2l1e/gallery/isha.jpg?tr=w-600,h-400,fo-auto&updatedAt=1794587517237',
-      full: 'https://ik.imagekit.io/qf5fl2l1e/gallery/isha.jpg?tr=f-auto&updatedAt=1794587517237',
+      thumb: 'images/albums/gallery-2-thumb.webp',
+      full: 'images/albums/gallery-2-full.webp',
       title: 'Isha – Palliative Awareness Programme',
       category: 'Outreach',
       alt: 'Oasis GEC Idukki Isha palliative awareness programme',
@@ -415,8 +428,8 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     {
       id: 3,
-      thumb: 'https://ik.imagekit.io/qf5fl2l1e/gallery/odyssy.jpg?tr=w-600,h-400,fo-auto&updatedAt=1794587517278',
-      full: 'https://ik.imagekit.io/qf5fl2l1e/gallery/odyssy.jpg?tr=f-auto&updatedAt=1794587517278',
+      thumb: 'images/albums/gallery-3-thumb.webp',
+      full: 'images/albums/gallery-3-full.webp',
       title: 'Odyssey – Annual Cultural Fest',
       category: 'Fest',
       alt: 'Oasis GEC Idukki students at Odyssey annual cultural festival',
@@ -424,8 +437,8 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     {
       id: 4,
-      thumb: 'https://ik.imagekit.io/qf5fl2l1e/gallery/manjadi.jpg?tr=w-600,h-400,fo-auto&updatedAt=1794587517159',
-      full: 'https://ik.imagekit.io/qf5fl2l1e/gallery/manjadi.jpg?tr=f-auto&updatedAt=1794587517159',
+      thumb: 'images/albums/gallery-4-thumb.webp',
+      full: 'images/albums/gallery-4-full.webp',
       title: 'Manjadi – Cultural Outreach Activity',
       category: 'Outreach',
       alt: 'Oasis GEC Idukki Manjadi cultural outreach activity',
@@ -433,8 +446,8 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     {
       id: 5,
-      thumb: 'https://ik.imagekit.io/qf5fl2l1e/gallery/harsham-fest.jpg?tr=w-600,h-400,fo-auto&updatedAt=1794587517096',
-      full: 'https://ik.imagekit.io/qf5fl2l1e/gallery/harsham-fest.jpg?tr=f-auto&updatedAt=1794587517096',
+      thumb: 'images/albums/gallery-5-thumb.webp',
+      full: 'images/albums/gallery-5-full.webp',
       title: 'Harsham – Joy & Service Celebration',
       category: 'Fest',
       alt: 'Oasis GEC Idukki Harsham fest celebration',
@@ -442,8 +455,8 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     {
       id: 6,
-      thumb: 'https://ik.imagekit.io/qf5fl2l1e/gallery/swantanam.jpg?tr=w-600,h-400,fo-auto&updatedAt=1794587517119',
-      full: 'https://ik.imagekit.io/qf5fl2l1e/gallery/swantanam.jpg?tr=f-auto&updatedAt=1794587517119',
+      thumb: 'images/albums/gallery-6-thumb.webp',
+      full: 'images/albums/gallery-6-full.webp',
       title: 'Swantanam – Companion Care Visit',
       category: 'Visits',
       alt: 'Oasis GEC Idukki Swantanam companion care home visit',
@@ -451,8 +464,8 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     {
       id: 7,
-      thumb: 'https://ik.imagekit.io/qf5fl2l1e/gallery/SaveVid.Net_826989422_18116601710590464_2339232382542875650_n_1080.jpg?tr=w-600,h-400,fo-auto&updatedAt=1794587517161',
-      full: 'https://ik.imagekit.io/qf5fl2l1e/gallery/SaveVid.Net_826989422_18116601710590464_2339232382542875650_n_1080.jpg?tr=f-auto&updatedAt=1794587517161',
+      thumb: 'images/albums/gallery-7-thumb.webp',
+      full: 'images/albums/gallery-7-full.webp',
       title: 'Oasis in Action – Community Programme',
       category: 'Events',
       alt: 'Oasis GEC Idukki volunteers at a community programme',
@@ -460,8 +473,8 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     {
       id: 8,
-      thumb: 'https://ik.imagekit.io/qf5fl2l1e/gallery/SaveVid.Net_684430466_18095795492590464_1684878151952308457_n_1080.jpg?tr=w-600,h-400,fo-auto&updatedAt=1794587516926',
-      full: 'https://ik.imagekit.io/qf5fl2l1e/gallery/SaveVid.Net_684430466_18095795492590464_1684878151952308457_n_1080.jpg?tr=f-auto&updatedAt=1794587516926',
+      thumb: 'images/albums/gallery-8-thumb.webp',
+      full: 'images/albums/gallery-8-full.webp',
       title: 'Volunteer Moments – Palliative Outreach',
       category: 'Outreach',
       alt: 'Oasis GEC Idukki student volunteers during palliative outreach',
@@ -469,8 +482,8 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     {
       id: 9,
-      thumb: 'https://ik.imagekit.io/qf5fl2l1e/gallery/SaveVid.Net_684777165_18095795504590464_8845942030792633549_n_1080.jpg?tr=w-600,h-400,fo-auto&updatedAt=1794587516916',
-      full: 'https://ik.imagekit.io/qf5fl2l1e/gallery/SaveVid.Net_684777165_18095795504590464_8845942030792633549_n_1080.jpg?tr=f-auto&updatedAt=1794587516916',
+      thumb: 'images/albums/gallery-9-thumb.webp',
+      full: 'images/albums/gallery-9-full.webp',
       title: 'Oasis Outreach – Compassionate Service',
       category: 'Outreach',
       alt: 'Oasis GEC Idukki compassionate service programme',
@@ -478,8 +491,8 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     {
       id: 10,
-      thumb: 'https://ik.imagekit.io/qf5fl2l1e/gallery/SaveVid.Net_591155320_18077129666590464_3636558550757354006_n.jpg?tr=w-600,h-400,fo-auto&updatedAt=1794587517016',
-      full: 'https://ik.imagekit.io/qf5fl2l1e/gallery/SaveVid.Net_591155320_18077129666590464_3636558550757354006_n.jpg?tr=f-auto&updatedAt=1794587517016',
+      thumb: 'images/albums/gallery-10-thumb.webp',
+      full: 'images/albums/gallery-10-full.webp',
       title: 'Student Volunteers – Care in Community',
       category: 'Events',
       alt: 'Oasis GEC Idukki student volunteers in community care programme',
@@ -487,8 +500,8 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     {
       id: 11,
-      thumb: 'https://ik.imagekit.io/qf5fl2l1e/gallery/SaveVid.Net_570598195_18072626093590464_6508552308412545166_n.jpg?tr=w-600,h-400,fo-auto&updatedAt=1794587516926',
-      full: 'https://ik.imagekit.io/qf5fl2l1e/gallery/SaveVid.Net_570598195_18072626093590464_6508552308412545166_n.jpg?tr=f-auto&updatedAt=1794587516926',
+      thumb: 'images/albums/gallery-11-thumb.webp',
+      full: 'images/albums/gallery-11-full.webp',
        title: 'Together in Care – Oasis Community',
        category: 'Events',
        alt: 'Oasis GEC Idukki community gathering and palliative care activity',
@@ -496,8 +509,8 @@ document.addEventListener('DOMContentLoaded', () => {
      },
      {
        id: 12,
-       thumb: 'https://ik.imagekit.io/qf5fl2l1e/photo%20slide%20gallery/IMG20260718150354.jpg?tr=w-600,h-400,fo-auto&updatedAt=1794757845294',
-       full: 'https://ik.imagekit.io/qf5fl2l1e/photo%20slide%20gallery/IMG20260718150354.jpg?tr=f-auto&updatedAt=1794757845294',
+       thumb: 'images/albums/gallery-12-thumb.webp',
+       full: 'images/albums/gallery-12-full.webp',
        title: 'Captured Moments – Community Visits',
        category: 'Moments',
        alt: 'Oasis GEC Idukki captured moment from community visits and palliative outreach',
@@ -508,8 +521,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const slideshowPhotos = [
     {
       id: 1,
-      thumb: "https://ik.imagekit.io/qf5fl2l1e/photo%20slide%20gallery/IMG20260718150354.jpg?updatedAt=1794757845294&tr=w-600,h-450,fo-auto,q-80,f-auto",
-      full: "https://ik.imagekit.io/qf5fl2l1e/photo%20slide%20gallery/IMG20260718150354.jpg?updatedAt=1794757845294&tr=w-1600,q-90,f-auto",
+      thumb: "images/albums/slideshow-1-thumb.webp",
+      full: "images/albums/slideshow-1-full.webp",
       title: "Community Moments",
       category: "Moments",
       alt: "Oasis GEC Idukki community moments photo 1",
@@ -517,8 +530,8 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     {
       id: 2,
-      thumb: "https://ik.imagekit.io/qf5fl2l1e/photo%20slide%20gallery/IMG20250823170050%20(1).jpg?updatedAt=1794757843639&tr=w-600,h-450,fo-auto,q-80,f-auto",
-      full: "https://ik.imagekit.io/qf5fl2l1e/photo%20slide%20gallery/IMG20250823170050%20(1).jpg?updatedAt=1794757843639&tr=w-1600,q-90,f-auto",
+      thumb: "images/albums/slideshow-2-thumb.webp",
+      full: "images/albums/slideshow-2-full.webp",
       title: "Community Moments",
       category: "Moments",
       alt: "Oasis GEC Idukki community moments photo 2",
@@ -526,8 +539,8 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     {
       id: 3,
-      thumb: "https://ik.imagekit.io/qf5fl2l1e/photo%20slide%20gallery/IMG_20260928_221846.jpg?updatedAt=1794757842274&tr=w-600,h-450,fo-auto,q-80,f-auto",
-      full: "https://ik.imagekit.io/qf5fl2l1e/photo%20slide%20gallery/IMG_20260928_221846.jpg?updatedAt=1794757842274&tr=w-1600,q-90,f-auto",
+      thumb: "images/albums/slideshow-3-thumb.webp",
+      full: "images/albums/slideshow-3-full.webp",
       title: "Community Moments",
       category: "Moments",
       alt: "Oasis GEC Idukki community moments photo 3",
@@ -535,8 +548,8 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     {
       id: 4,
-      thumb: "https://ik.imagekit.io/qf5fl2l1e/photo%20slide%20gallery/Picsart_26-07-18_19-26-36-817.jpg?updatedAt=1794757842033&tr=w-600,h-450,fo-auto,q-80,f-auto",
-      full: "https://ik.imagekit.io/qf5fl2l1e/photo%20slide%20gallery/Picsart_26-07-18_19-26-36-817.jpg?updatedAt=1794757842033&tr=w-1600,q-90,f-auto",
+      thumb: "images/albums/slideshow-4-thumb.webp",
+      full: "images/albums/slideshow-4-full.webp",
       title: "Community Moments",
       category: "Moments",
       alt: "Oasis GEC Idukki community moments photo 4",
@@ -544,8 +557,8 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     {
       id: 5,
-      thumb: "https://ik.imagekit.io/qf5fl2l1e/photo%20slide%20gallery/IMG_20260928_221705.jpg?updatedAt=1794757842009&tr=w-600,h-450,fo-auto,q-80,f-auto",
-      full: "https://ik.imagekit.io/qf5fl2l1e/photo%20slide%20gallery/IMG_20260928_221705.jpg?updatedAt=1794757842009&tr=w-1600,q-90,f-auto",
+      thumb: "images/albums/slideshow-5-thumb.webp",
+      full: "images/albums/slideshow-5-full.webp",
       title: "Community Moments",
       category: "Moments",
       alt: "Oasis GEC Idukki community moments photo 5",
@@ -553,8 +566,8 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     {
       id: 6,
-      thumb: "https://ik.imagekit.io/qf5fl2l1e/photo%20slide%20gallery/IMG_4719.HEIC.heif?updatedAt=1794757841286&tr=w-600,h-450,fo-auto,q-80,f-auto",
-      full: "https://ik.imagekit.io/qf5fl2l1e/photo%20slide%20gallery/IMG_4719.HEIC.heif?updatedAt=1794757841286&tr=w-1600,q-90,f-auto",
+      thumb: "images/albums/slideshow-6-thumb.webp",
+      full: "images/albums/slideshow-6-full.webp",
       title: "Community Moments",
       category: "Moments",
       alt: "Oasis GEC Idukki community moments photo 6",
@@ -562,8 +575,8 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     {
       id: 7,
-      thumb: "https://ik.imagekit.io/qf5fl2l1e/photo%20slide%20gallery/IMG_20261003_135052.jpg?updatedAt=1794757840638&tr=w-600,h-450,fo-auto,q-80,f-auto",
-      full: "https://ik.imagekit.io/qf5fl2l1e/photo%20slide%20gallery/IMG_20261003_135052.jpg?updatedAt=1794757840638&tr=w-1600,q-90,f-auto",
+      thumb: "images/albums/slideshow-7-thumb.webp",
+      full: "images/albums/slideshow-7-full.webp",
       title: "Community Moments",
       category: "Moments",
       alt: "Oasis GEC Idukki community moments photo 7",
@@ -571,8 +584,8 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     {
       id: 8,
-      thumb: "https://ik.imagekit.io/qf5fl2l1e/photo%20slide%20gallery/1000200648.jpg?updatedAt=1794757840337&tr=w-600,h-450,fo-auto,q-80,f-auto",
-      full: "https://ik.imagekit.io/qf5fl2l1e/photo%20slide%20gallery/1000200648.jpg?updatedAt=1794757840337&tr=w-1600,q-90,f-auto",
+      thumb: "images/albums/slideshow-8-thumb.webp",
+      full: "images/albums/slideshow-8-full.webp",
       title: "Community Moments",
       category: "Moments",
       alt: "Oasis GEC Idukki community moments photo 8",
@@ -580,8 +593,8 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     {
       id: 9,
-      thumb: "https://ik.imagekit.io/qf5fl2l1e/photo%20slide%20gallery/1000200636.jpg?updatedAt=1794757840302&tr=w-600,h-450,fo-auto,q-80,f-auto",
-      full: "https://ik.imagekit.io/qf5fl2l1e/photo%20slide%20gallery/1000200636.jpg?updatedAt=1794757840302&tr=w-1600,q-90,f-auto",
+      thumb: "images/albums/slideshow-9-thumb.webp",
+      full: "images/albums/slideshow-9-full.webp",
       title: "Community Moments",
       category: "Moments",
       alt: "Oasis GEC Idukki community moments photo 9",
@@ -589,8 +602,8 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     {
       id: 10,
-      thumb: "https://ik.imagekit.io/qf5fl2l1e/photo%20slide%20gallery/IMG_1034.JPG?updatedAt=1794757840177&tr=w-600,h-450,fo-auto,q-80,f-auto",
-      full: "https://ik.imagekit.io/qf5fl2l1e/photo%20slide%20gallery/IMG_1034.JPG?updatedAt=1794757840177&tr=w-1600,q-90,f-auto",
+      thumb: "images/albums/slideshow-10-thumb.webp",
+      full: "images/albums/slideshow-10-full.webp",
       title: "Community Moments",
       category: "Moments",
       alt: "Oasis GEC Idukki community moments photo 10",
@@ -598,8 +611,8 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     {
       id: 11,
-      thumb: "https://ik.imagekit.io/qf5fl2l1e/photo%20slide%20gallery/IMG_6462.JPG?updatedAt=1794757839721&tr=w-600,h-450,fo-auto,q-80,f-auto",
-      full: "https://ik.imagekit.io/qf5fl2l1e/photo%20slide%20gallery/IMG_6462.JPG?updatedAt=1794757839721&tr=w-1600,q-90,f-auto",
+      thumb: "images/albums/slideshow-11-thumb.webp",
+      full: "images/albums/slideshow-11-full.webp",
       title: "Community Moments",
       category: "Moments",
       alt: "Oasis GEC Idukki community moments photo 11",
@@ -607,8 +620,8 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     {
       id: 12,
-      thumb: "https://ik.imagekit.io/qf5fl2l1e/photo%20slide%20gallery/IMG-20261102-WA0150.jpg?updatedAt=1794757839775&tr=w-600,h-450,fo-auto,q-80,f-auto",
-      full: "https://ik.imagekit.io/qf5fl2l1e/photo%20slide%20gallery/IMG-20261102-WA0150.jpg?updatedAt=1794757839775&tr=w-1600,q-90,f-auto",
+      thumb: "images/albums/slideshow-12-thumb.webp",
+      full: "images/albums/slideshow-12-full.webp",
       title: "Community Moments",
       category: "Moments",
       alt: "Oasis GEC Idukki community moments photo 12",
@@ -616,8 +629,8 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     {
       id: 13,
-      thumb: "https://ik.imagekit.io/qf5fl2l1e/photo%20slide%20gallery/IMG_4754.HEIC.heif?updatedAt=1794757840125&tr=w-600,h-450,fo-auto,q-80,f-auto",
-      full: "https://ik.imagekit.io/qf5fl2l1e/photo%20slide%20gallery/IMG_4754.HEIC.heif?updatedAt=1794757840125&tr=w-1600,q-90,f-auto",
+      thumb: "images/albums/slideshow-13-thumb.webp",
+      full: "images/albums/slideshow-13-full.webp",
       title: "Community Moments",
       category: "Moments",
       alt: "Oasis GEC Idukki community moments photo 13",
@@ -625,8 +638,8 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     {
       id: 14,
-      thumb: "https://ik.imagekit.io/qf5fl2l1e/photo%20slide%20gallery/IMG_0678.HEIC.heif?updatedAt=1794757840182&tr=w-600,h-450,fo-auto,q-80,f-auto",
-      full: "https://ik.imagekit.io/qf5fl2l1e/photo%20slide%20gallery/IMG_0678.HEIC.heif?updatedAt=1794757840182&tr=w-1600,q-90,f-auto",
+      thumb: "images/albums/slideshow-14-thumb.webp",
+      full: "images/albums/slideshow-14-full.webp",
       title: "Community Moments",
       category: "Moments",
       alt: "Oasis GEC Idukki community moments photo 14",
@@ -634,8 +647,8 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     {
       id: 15,
-      thumb: "https://ik.imagekit.io/qf5fl2l1e/photo%20slide%20gallery/IMG-20260307-WA0159.jpg?updatedAt=1794757839612&tr=w-600,h-450,fo-auto,q-80,f-auto",
-      full: "https://ik.imagekit.io/qf5fl2l1e/photo%20slide%20gallery/IMG-20260307-WA0159.jpg?updatedAt=1794757839612&tr=w-1600,q-90,f-auto",
+      thumb: "images/albums/slideshow-15-thumb.webp",
+      full: "images/albums/slideshow-15-full.webp",
       title: "Community Moments",
       category: "Moments",
       alt: "Oasis GEC Idukki community moments photo 15",
@@ -643,8 +656,8 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     {
       id: 16,
-      thumb: "https://ik.imagekit.io/qf5fl2l1e/photo%20slide%20gallery/IMG-20261102-WA0148.jpg?updatedAt=1794757839605&tr=w-600,h-450,fo-auto,q-80,f-auto",
-      full: "https://ik.imagekit.io/qf5fl2l1e/photo%20slide%20gallery/IMG-20261102-WA0148.jpg?updatedAt=1794757839605&tr=w-1600,q-90,f-auto",
+      thumb: "images/albums/slideshow-16-thumb.webp",
+      full: "images/albums/slideshow-16-full.webp",
       title: "Community Moments",
       category: "Moments",
       alt: "Oasis GEC Idukki community moments photo 16",
@@ -652,8 +665,8 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     {
       id: 17,
-      thumb: "https://ik.imagekit.io/qf5fl2l1e/photo%20slide%20gallery/IMG-20260307-WA0187.jpg?updatedAt=1794757839529&tr=w-600,h-450,fo-auto,q-80,f-auto",
-      full: "https://ik.imagekit.io/qf5fl2l1e/photo%20slide%20gallery/IMG-20260307-WA0187.jpg?updatedAt=1794757839529&tr=w-1600,q-90,f-auto",
+      thumb: "images/albums/slideshow-17-thumb.webp",
+      full: "images/albums/slideshow-17-full.webp",
       title: "Community Moments",
       category: "Moments",
       alt: "Oasis GEC Idukki community moments photo 17",
@@ -661,8 +674,8 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     {
       id: 18,
-      thumb: "https://ik.imagekit.io/qf5fl2l1e/photo%20slide%20gallery/IMG_4794.HEIC.heif?updatedAt=1794757839848&tr=w-600,h-450,fo-auto,q-80,f-auto",
-      full: "https://ik.imagekit.io/qf5fl2l1e/photo%20slide%20gallery/IMG_4794.HEIC.heif?updatedAt=1794757839848&tr=w-1600,q-90,f-auto",
+      thumb: "images/albums/slideshow-18-thumb.webp",
+      full: "images/albums/slideshow-18-full.webp",
       title: "Community Moments",
       category: "Moments",
       alt: "Oasis GEC Idukki community moments photo 18",
@@ -670,8 +683,8 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     {
       id: 19,
-      thumb: "https://ik.imagekit.io/qf5fl2l1e/photo%20slide%20gallery/IMG-20260308-WA0242.jpg?updatedAt=1794757839339&tr=w-600,h-450,fo-auto,q-80,f-auto",
-      full: "https://ik.imagekit.io/qf5fl2l1e/photo%20slide%20gallery/IMG-20260308-WA0242.jpg?updatedAt=1794757839339&tr=w-1600,q-90,f-auto",
+      thumb: "images/albums/slideshow-19-thumb.webp",
+      full: "images/albums/slideshow-19-full.webp",
       title: "Community Moments",
       category: "Moments",
       alt: "Oasis GEC Idukki community moments photo 19",
@@ -679,8 +692,8 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     {
       id: 20,
-      thumb: "https://ik.imagekit.io/qf5fl2l1e/photo%20slide%20gallery/IMG-20260307-WA0155.jpg?updatedAt=1794757839182&tr=w-600,h-450,fo-auto,q-80,f-auto",
-      full: "https://ik.imagekit.io/qf5fl2l1e/photo%20slide%20gallery/IMG-20260307-WA0155.jpg?updatedAt=1794757839182&tr=w-1600,q-90,f-auto",
+      thumb: "images/albums/slideshow-20-thumb.webp",
+      full: "images/albums/slideshow-20-full.webp",
       title: "Community Moments",
       category: "Moments",
       alt: "Oasis GEC Idukki community moments photo 20",
@@ -688,8 +701,8 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     {
       id: 21,
-      thumb: "https://ik.imagekit.io/qf5fl2l1e/photo%20slide%20gallery/IMG_4723.HEIC.heif?updatedAt=1794757839550&tr=w-600,h-450,fo-auto,q-80,f-auto",
-      full: "https://ik.imagekit.io/qf5fl2l1e/photo%20slide%20gallery/IMG_4723.HEIC.heif?updatedAt=1794757839550&tr=w-1600,q-90,f-auto",
+      thumb: "images/albums/slideshow-21-thumb.webp",
+      full: "images/albums/slideshow-21-full.webp",
       title: "Community Moments",
       category: "Moments",
       alt: "Oasis GEC Idukki community moments photo 21",
@@ -697,8 +710,8 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     {
       id: 22,
-      thumb: "https://ik.imagekit.io/qf5fl2l1e/photo%20slide%20gallery/IMG-20260307-WA0162.jpg?updatedAt=1794757837867&tr=w-600,h-450,fo-auto,q-80,f-auto",
-      full: "https://ik.imagekit.io/qf5fl2l1e/photo%20slide%20gallery/IMG-20260307-WA0162.jpg?updatedAt=1794757837867&tr=w-1600,q-90,f-auto",
+      thumb: "images/albums/slideshow-22-thumb.webp",
+      full: "images/albums/slideshow-22-full.webp",
       title: "Community Moments",
       category: "Moments",
       alt: "Oasis GEC Idukki community moments photo 22",
@@ -706,8 +719,8 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     {
       id: 23,
-      thumb: "https://ik.imagekit.io/qf5fl2l1e/photo%20slide%20gallery/IMG-20260308-WA0225.jpg?updatedAt=1794757837717&tr=w-600,h-450,fo-auto,q-80,f-auto",
-      full: "https://ik.imagekit.io/qf5fl2l1e/photo%20slide%20gallery/IMG-20260308-WA0225.jpg?updatedAt=1794757837717&tr=w-1600,q-90,f-auto",
+      thumb: "images/albums/slideshow-23-thumb.webp",
+      full: "images/albums/slideshow-23-full.webp",
       title: "Community Moments",
       category: "Moments",
       alt: "Oasis GEC Idukki community moments photo 23",
@@ -715,8 +728,8 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     {
       id: 24,
-      thumb: "https://ik.imagekit.io/qf5fl2l1e/photo%20slide%20gallery/IMG-20261102-WA0140.jpg?updatedAt=1794757837503&tr=w-600,h-450,fo-auto,q-80,f-auto",
-      full: "https://ik.imagekit.io/qf5fl2l1e/photo%20slide%20gallery/IMG-20261102-WA0140.jpg?updatedAt=1794757837503&tr=w-1600,q-90,f-auto",
+      thumb: "images/albums/slideshow-24-thumb.webp",
+      full: "images/albums/slideshow-24-full.webp",
       title: "Community Moments",
       category: "Moments",
       alt: "Oasis GEC Idukki community moments photo 24",
@@ -724,8 +737,8 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     {
       id: 25,
-      thumb: "https://ik.imagekit.io/qf5fl2l1e/photo%20slide%20gallery/IMG-20260307-WA0154.jpg?updatedAt=1794757837371&tr=w-600,h-450,fo-auto,q-80,f-auto",
-      full: "https://ik.imagekit.io/qf5fl2l1e/photo%20slide%20gallery/IMG-20260307-WA0154.jpg?updatedAt=1794757837371&tr=w-1600,q-90,f-auto",
+      thumb: "images/albums/slideshow-25-thumb.webp",
+      full: "images/albums/slideshow-25-full.webp",
       title: "Community Moments",
       category: "Moments",
       alt: "Oasis GEC Idukki community moments photo 25",
@@ -733,8 +746,8 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     {
       id: 26,
-      thumb: "https://ik.imagekit.io/qf5fl2l1e/photo%20slide%20gallery/IMG-20260505-WA0030.jpg?updatedAt=1794757837164&tr=w-600,h-450,fo-auto,q-80,f-auto",
-      full: "https://ik.imagekit.io/qf5fl2l1e/photo%20slide%20gallery/IMG-20260505-WA0030.jpg?updatedAt=1794757837164&tr=w-1600,q-90,f-auto",
+      thumb: "images/albums/slideshow-26-thumb.webp",
+      full: "images/albums/slideshow-26-full.webp",
       title: "Community Moments",
       category: "Moments",
       alt: "Oasis GEC Idukki community moments photo 26",
@@ -742,8 +755,8 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     {
       id: 27,
-      thumb: "https://ik.imagekit.io/qf5fl2l1e/photo%20slide%20gallery/IMG-20260308-WA0228.jpg?updatedAt=1794757836978&tr=w-600,h-450,fo-auto,q-80,f-auto",
-      full: "https://ik.imagekit.io/qf5fl2l1e/photo%20slide%20gallery/IMG-20260308-WA0228.jpg?updatedAt=1794757836978&tr=w-1600,q-90,f-auto",
+      thumb: "images/albums/slideshow-27-thumb.webp",
+      full: "images/albums/slideshow-27-full.webp",
       title: "Community Moments",
       category: "Moments",
       alt: "Oasis GEC Idukki community moments photo 27",
@@ -751,8 +764,8 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     {
       id: 28,
-      thumb: "https://ik.imagekit.io/qf5fl2l1e/photo%20slide%20gallery/IMG-20260307-WA0153.jpg?updatedAt=1794757837022&tr=w-600,h-450,fo-auto,q-80,f-auto",
-      full: "https://ik.imagekit.io/qf5fl2l1e/photo%20slide%20gallery/IMG-20260307-WA0153.jpg?updatedAt=1794757837022&tr=w-1600,q-90,f-auto",
+      thumb: "images/albums/slideshow-28-thumb.webp",
+      full: "images/albums/slideshow-28-full.webp",
       title: "Community Moments",
       category: "Moments",
       alt: "Oasis GEC Idukki community moments photo 28",
@@ -760,8 +773,8 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     {
       id: 29,
-      thumb: "https://ik.imagekit.io/qf5fl2l1e/photo%20slide%20gallery/IMG-20260307-WA0149.jpg?updatedAt=1794757836813&tr=w-600,h-450,fo-auto,q-80,f-auto",
-      full: "https://ik.imagekit.io/qf5fl2l1e/photo%20slide%20gallery/IMG-20260307-WA0149.jpg?updatedAt=1794757836813&tr=w-1600,q-90,f-auto",
+      thumb: "images/albums/slideshow-29-thumb.webp",
+      full: "images/albums/slideshow-29-full.webp",
       title: "Community Moments",
       category: "Moments",
       alt: "Oasis GEC Idukki community moments photo 29",
@@ -769,8 +782,8 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     {
       id: 30,
-      thumb: "https://ik.imagekit.io/qf5fl2l1e/photo%20slide%20gallery/IMG-20260209-WA0031.jpg?updatedAt=1794757836381&tr=w-600,h-450,fo-auto,q-80,f-auto",
-      full: "https://ik.imagekit.io/qf5fl2l1e/photo%20slide%20gallery/IMG-20260209-WA0031.jpg?updatedAt=1794757836381&tr=w-1600,q-90,f-auto",
+      thumb: "images/albums/slideshow-30-thumb.webp",
+      full: "images/albums/slideshow-30-full.webp",
       title: "Community Moments",
       category: "Moments",
       alt: "Oasis GEC Idukki community moments photo 30",
@@ -778,8 +791,8 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     {
       id: 31,
-      thumb: "https://ik.imagekit.io/qf5fl2l1e/photo%20slide%20gallery/IMG-20260505-WA0019.jpg?updatedAt=1794757836236&tr=w-600,h-450,fo-auto,q-80,f-auto",
-      full: "https://ik.imagekit.io/qf5fl2l1e/photo%20slide%20gallery/IMG-20260505-WA0019.jpg?updatedAt=1794757836236&tr=w-1600,q-90,f-auto",
+      thumb: "images/albums/slideshow-31-thumb.webp",
+      full: "images/albums/slideshow-31-full.webp",
       title: "Community Moments",
       category: "Moments",
       alt: "Oasis GEC Idukki community moments photo 31",
@@ -787,8 +800,8 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     {
       id: 32,
-      thumb: "https://ik.imagekit.io/qf5fl2l1e/photo%20slide%20gallery/IMG-20261005-WA0054.jpg?updatedAt=1794757834689&tr=w-600,h-450,fo-auto,q-80,f-auto",
-      full: "https://ik.imagekit.io/qf5fl2l1e/photo%20slide%20gallery/IMG-20261005-WA0054.jpg?updatedAt=1794757834689&tr=w-1600,q-90,f-auto",
+      thumb: "images/albums/slideshow-32-thumb.webp",
+      full: "images/albums/slideshow-32-full.webp",
       title: "Community Moments",
       category: "Moments",
       alt: "Oasis GEC Idukki community moments photo 32",
@@ -796,8 +809,8 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     {
       id: 33,
-      thumb: "https://ik.imagekit.io/qf5fl2l1e/photo%20slide%20gallery/IMG-20260308-WA0013.jpg?updatedAt=1794757834573&tr=w-600,h-450,fo-auto,q-80,f-auto",
-      full: "https://ik.imagekit.io/qf5fl2l1e/photo%20slide%20gallery/IMG-20260308-WA0013.jpg?updatedAt=1794757834573&tr=w-1600,q-90,f-auto",
+      thumb: "images/albums/slideshow-33-thumb.webp",
+      full: "images/albums/slideshow-33-full.webp",
       title: "Community Moments",
       category: "Moments",
       alt: "Oasis GEC Idukki community moments photo 33",
@@ -805,8 +818,8 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     {
       id: 34,
-      thumb: "https://ik.imagekit.io/qf5fl2l1e/photo%20slide%20gallery/IMG-20260308-WA0068.jpg?updatedAt=1794757834484&tr=w-600,h-450,fo-auto,q-80,f-auto",
-      full: "https://ik.imagekit.io/qf5fl2l1e/photo%20slide%20gallery/IMG-20260308-WA0068.jpg?updatedAt=1794757834484&tr=w-1600,q-90,f-auto",
+      thumb: "images/albums/slideshow-34-thumb.webp",
+      full: "images/albums/slideshow-34-full.webp",
       title: "Community Moments",
       category: "Moments",
       alt: "Oasis GEC Idukki community moments photo 34",
@@ -814,8 +827,8 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     {
       id: 35,
-      thumb: "https://ik.imagekit.io/qf5fl2l1e/photo%20slide%20gallery/IMG-20260308-WA0105.jpg?updatedAt=1794757834488&tr=w-600,h-450,fo-auto,q-80,f-auto",
-      full: "https://ik.imagekit.io/qf5fl2l1e/photo%20slide%20gallery/IMG-20260308-WA0105.jpg?updatedAt=1794757834488&tr=w-1600,q-90,f-auto",
+      thumb: "images/albums/slideshow-35-thumb.webp",
+      full: "images/albums/slideshow-35-full.webp",
       title: "Community Moments",
       category: "Moments",
       alt: "Oasis GEC Idukki community moments photo 35",
@@ -823,8 +836,8 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     {
       id: 36,
-      thumb: "https://ik.imagekit.io/qf5fl2l1e/photo%20slide%20gallery/IMG-20260308-WA0004.jpg?updatedAt=1794757834337&tr=w-600,h-450,fo-auto,q-80,f-auto",
-      full: "https://ik.imagekit.io/qf5fl2l1e/photo%20slide%20gallery/IMG-20260308-WA0004.jpg?updatedAt=1794757834337&tr=w-1600,q-90,f-auto",
+      thumb: "images/albums/slideshow-36-thumb.webp",
+      full: "images/albums/slideshow-36-full.webp",
       title: "Community Moments",
       category: "Moments",
       alt: "Oasis GEC Idukki community moments photo 36",
@@ -832,8 +845,8 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     {
       id: 37,
-      thumb: "https://ik.imagekit.io/qf5fl2l1e/photo%20slide%20gallery/IMG-20251013-WA0140.jpg?updatedAt=1794757834318&tr=w-600,h-450,fo-auto,q-80,f-auto",
-      full: "https://ik.imagekit.io/qf5fl2l1e/photo%20slide%20gallery/IMG-20251013-WA0140.jpg?updatedAt=1794757834318&tr=w-1600,q-90,f-auto",
+      thumb: "images/albums/slideshow-37-thumb.webp",
+      full: "images/albums/slideshow-37-full.webp",
       title: "Community Moments",
       category: "Moments",
       alt: "Oasis GEC Idukki community moments photo 37",
@@ -841,8 +854,8 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     {
       id: 38,
-      thumb: "https://ik.imagekit.io/qf5fl2l1e/photo%20slide%20gallery/IMG-20251017-WA0204.jpg?updatedAt=1794757834174&tr=w-600,h-450,fo-auto,q-80,f-auto",
-      full: "https://ik.imagekit.io/qf5fl2l1e/photo%20slide%20gallery/IMG-20251017-WA0204.jpg?updatedAt=1794757834174&tr=w-1600,q-90,f-auto",
+      thumb: "images/albums/slideshow-38-thumb.webp",
+      full: "images/albums/slideshow-38-full.webp",
       title: "Community Moments",
       category: "Moments",
       alt: "Oasis GEC Idukki community moments photo 38",
@@ -850,8 +863,8 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     {
       id: 39,
-      thumb: "https://ik.imagekit.io/qf5fl2l1e/photo%20slide%20gallery/IMG-20260308-WA0000.jpg?updatedAt=1794757834163&tr=w-600,h-450,fo-auto,q-80,f-auto",
-      full: "https://ik.imagekit.io/qf5fl2l1e/photo%20slide%20gallery/IMG-20260308-WA0000.jpg?updatedAt=1794757834163&tr=w-1600,q-90,f-auto",
+      thumb: "images/albums/slideshow-39-thumb.webp",
+      full: "images/albums/slideshow-39-full.webp",
       title: "Community Moments",
       category: "Moments",
       alt: "Oasis GEC Idukki community moments photo 39",
@@ -859,8 +872,8 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     {
       id: 40,
-      thumb: "https://ik.imagekit.io/qf5fl2l1e/photo%20slide%20gallery/IMG-20251013-WA0135.jpg?updatedAt=1794757833590&tr=w-600,h-450,fo-auto,q-80,f-auto",
-      full: "https://ik.imagekit.io/qf5fl2l1e/photo%20slide%20gallery/IMG-20251013-WA0135.jpg?updatedAt=1794757833590&tr=w-1600,q-90,f-auto",
+      thumb: "images/albums/slideshow-40-thumb.webp",
+      full: "images/albums/slideshow-40-full.webp",
       title: "Community Moments",
       category: "Moments",
       alt: "Oasis GEC Idukki community moments photo 40",
@@ -868,8 +881,8 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     {
       id: 41,
-      thumb: "https://ik.imagekit.io/qf5fl2l1e/photo%20slide%20gallery/93c74f24-0f75-4a06-85c8-1a9968938fe1.jpg?updatedAt=1794757833055&tr=w-600,h-450,fo-auto,q-80,f-auto",
-      full: "https://ik.imagekit.io/qf5fl2l1e/photo%20slide%20gallery/93c74f24-0f75-4a06-85c8-1a9968938fe1.jpg?updatedAt=1794757833055&tr=w-1600,q-90,f-auto",
+      thumb: "images/albums/slideshow-41-thumb.webp",
+      full: "images/albums/slideshow-41-full.webp",
       title: "Community Moments",
       category: "Moments",
       alt: "Oasis GEC Idukki community moments photo 41",

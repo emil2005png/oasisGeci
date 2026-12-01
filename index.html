@@ -187,8 +187,13 @@
 
     <!-- ==================== 1. HERO SECTION ==================== -->
     <section id="hero" class="hero-wrapper" role="region" aria-label="Hero - Spreading Hope, Building Empathy">
-      <video class="hero-background" src="video/hero-optimized.mp4" poster="images/hero-bg-hands.webp"
-        autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
+      <picture>
+        <source media="(prefers-reduced-motion: reduce)" srcset="images/hero-bg-hands.webp">
+        <source media="(max-width: 767px), (pointer: coarse)" srcset="images/hands-loop.webp">
+        <img class="hero-background" id="hero-art" src="images/hero-bg-hands.webp" alt="">
+      </picture>
+      <video class="hero-background" data-src="video/hero-optimized.mp4" hidden
+        muted loop playsinline preload="none" aria-hidden="true"></video>
       <div class="hero-dark-overlay" aria-hidden="true"></div>
 
       <div class="hero-content max-w-[1100px] mx-auto px-4 sm:px-6 py-20 sm:py-28 md:py-36 text-left text-white">
@@ -1780,7 +1785,7 @@
   </button>
 
   <!-- JavaScript File -->
-  <script src="js/main.js?v=8"></script>
+  <script src="js/main.js?v=9"></script>
 </body>
 
 </html>
