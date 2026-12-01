@@ -4,12 +4,12 @@ export default {
   theme: {
     extend: {
       colors: {
-        brandNavy: '#0B3C5D',
+        brandNavy: '#0B3D91',
         brandNavyDark: '#07263B',
-        brandPrimary: '#30AFFF',
-        brandWarm: '#D9532F',
-        brandWarmHover: '#BF4422',
-        pageBg: '#FAF8F5',
+        brandPrimary: '#3BA7F2',
+        brandWarm: '#0B3D91',
+        brandWarmHover: '#092F6D',
+        pageBg: '#E8F6FF',
         cardBg: '#FFFFFF',
         textMain: '#132D46',
         textMuted: '#4B637A',

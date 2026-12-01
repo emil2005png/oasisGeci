@@ -21,7 +21,7 @@ function getInitials(name) {
 function renderInitialsAvatar(name, _role) {
   const initials = escapeHtml(getInitials(name));
   return `
-    <div class="w-full h-full rounded-full bg-[#EBF7FF] border border-[#30AFFF]/30 flex items-center justify-center text-[#0B3C5D] font-bold select-none" aria-label="${escapeHtml(name)} avatar">
+    <div class="w-full h-full rounded-full bg-[#E8F6FF] border border-[#3BA7F2]/30 flex items-center justify-center text-[#0B3D91] font-bold select-none" aria-label="${escapeHtml(name)} avatar">
       <span>${initials}</span>
     </div>
   `.trim();
@@ -53,10 +53,10 @@ function renderMemberCard(member, isDeptRep = false) {
         <div class="member-photo-container ${sizeClass} mb-3.5">
           ${photoHtml}
         </div>
-        <span class="px-2.5 py-0.5 rounded-full bg-[#EBF7FF] text-[#0B3C5D] text-xs font-bold border border-[#30AFFF]/30 mb-1.5">
+        <span class="px-2.5 py-0.5 rounded-full bg-[#E8F6FF] text-[#0B3D91] text-xs font-bold border border-[#3BA7F2]/30 mb-1.5">
           ${role}
         </span>
-        <h4 class="text-base font-bold font-heading text-[#0B3C5D]">${name}</h4>
+        <h4 class="text-base font-bold font-heading text-[#0B3D91]">${name}</h4>
         <p class="text-xs text-[#4B637A] font-medium mt-0.5">${deptText}</p>
       </div>
       ${bioHtml}
@@ -74,13 +74,13 @@ function renderAdvisorCard(advisor) {
   return `
     <article class="oasis-card p-6 text-center flex flex-col items-center justify-between reveal">
       <div class="w-full flex flex-col items-center">
-        <div class="member-photo-container w-36 h-36 sm:w-40 sm:h-40 mb-4 bg-[#FAF8F5]">
+        <div class="member-photo-container w-36 h-36 sm:w-40 sm:h-40 mb-4 bg-[#E8F6FF]">
           <img src="${photo}" alt="${name}, ${role}" class="w-full h-full object-cover" width="600" height="600" loading="lazy" data-member-name="${name}">
         </div>
-        <span class="px-3 py-0.5 rounded-full bg-[#EBF7FF] text-[#0B3C5D] text-xs font-bold border border-[#30AFFF]/30 mb-2">
+        <span class="px-3 py-0.5 rounded-full bg-[#E8F6FF] text-[#0B3D91] text-xs font-bold border border-[#3BA7F2]/30 mb-2">
           ${role}
         </span>
-        <h4 class="text-lg font-bold font-heading text-[#0B3C5D]">${name}</h4>
+        <h4 class="text-lg font-bold font-heading text-[#0B3D91]">${name}</h4>
         <p class="text-xs text-[#4B637A] font-medium mt-0.5">${deptText}</p>
       </div>
       <p class="text-xs text-[#4B637A] leading-relaxed pt-4 border-t border-[#E5EBF0] mt-4 w-full">
@@ -104,15 +104,15 @@ function renderInitiativeCard(item) {
   return `
     <article class="oasis-card flex flex-col justify-between overflow-hidden reveal">
       <div>
-        <div class="relative h-60 sm:h-72 overflow-hidden bg-[#FAF8F5]">
+        <div class="relative h-60 sm:h-72 overflow-hidden bg-[#E8F6FF]">
           <img src="${image}" alt="${alt}" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" width="${item.imageWidth || 800}" height="${item.imageHeight || 600}" loading="lazy">
-          <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/95 text-[#0B3C5D] text-xs font-bold shadow-sm border border-[#E5EBF0]">
+          <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/95 text-[#0B3D91] text-xs font-bold shadow-sm border border-[#E5EBF0]">
             ${badge}
           </span>
         </div>
         <div class="p-6">
           ${dateHtml}
-          <h3 class="text-xl font-bold font-heading text-[#0B3C5D] mb-2">${title}</h3>
+          <h3 class="text-xl font-bold font-heading text-[#0B3D91] mb-2">${title}</h3>
           <p class="text-sm text-[#4B637A] leading-relaxed">${description}</p>
         </div>
       </div>
@@ -137,15 +137,15 @@ function renderGalleryCard(photo, index) {
     <article class="gallery-card group reveal" data-gallery-index="${index}" tabindex="0" role="button" aria-label="View photo: ${title}">
       <div class="gallery-thumb-wrapper">
         <img src="${thumb}" alt="${alt}" width="800" height="533" loading="lazy" class="group-hover:scale-105 transition-transform duration-500">
-        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/95 backdrop-blur-sm text-[#0B3C5D] text-xs font-bold shadow-sm border border-[#E5EBF0]">
+        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/95 backdrop-blur-sm text-[#0B3D91] text-xs font-bold shadow-sm border border-[#E5EBF0]">
           ${category}
         </span>
-        <div class="absolute bottom-3 right-3 w-10 h-10 rounded-full bg-white/95 text-[#0B3C5D] flex items-center justify-center shadow-md opacity-90 group-hover:opacity-100 group-hover:scale-110 transition-all" aria-hidden="true">
+        <div class="absolute bottom-3 right-3 w-10 h-10 rounded-full bg-white/95 text-[#0B3D91] flex items-center justify-center shadow-md opacity-90 group-hover:opacity-100 group-hover:scale-110 transition-all" aria-hidden="true">
           ${icons['maximize-2']}
         </div>
       </div>
       <div class="p-5 flex-1 flex flex-col justify-between">
-        <h3 class="font-heading text-lg font-bold text-[#0B3C5D] leading-snug group-hover:text-[#0875B8] transition-colors">
+        <h3 class="font-heading text-lg font-bold text-[#0B3D91] leading-snug group-hover:text-[#0B3D91] transition-colors">
           ${title}
         </h3>
         <p class="text-xs text-[#4B637A] mt-2 line-clamp-2 leading-relaxed">

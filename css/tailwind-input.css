@@ -13,22 +13,22 @@
    -------------------------------------------------------------------------- */
 :root {
   /* Brand & Theme Colors */
-  --color-navy: #0B3C5D;
+  --color-navy: #0B3D91;
   --color-navy-dark: #07263B;
   --color-navy-deep: #051928;
-  --color-brand-blue: #30AFFF;
-  --color-brand-blue-accessible: #0875B8;
+  --color-brand-blue: #3BA7F2;
+  --color-brand-blue-accessible: #0B3D91;
   --color-brand-blue-hover: #1A9DE6;
-  --color-brand-blue-tint: #EBF7FF;
+  --color-brand-blue-tint: #E8F6FF;
   
   /* Warm Page & Card Backgrounds */
-  --color-bg-page: #FAF8F5;
+  --color-bg-page: #E8F6FF;
   --color-bg-card: #FFFFFF;
-  --color-bg-subtle: #F2EFE9;
+  --color-bg-subtle: #E8F6FF;
   
   /* High-Contrast Typography Colors */
   --color-text-main: #132D46;
-  --color-text-headings: #0B3C5D;
+  --color-text-headings: #0B3D91;
   --color-text-muted: #4B637A;
   
   /* Borders & Dividers */
@@ -36,9 +36,9 @@
   --color-border-hover: #CBD7E2;
   
   /* Primary Action Button (Warm Accent - WCAG AA Compliant 4.9:1) */
-  --color-warm-primary: #C8421F;
-  --color-warm-primary-hover: #AF3716;
-  --color-warm-tint: #FDF3F0;
+  --color-warm-primary: #0B3D91;
+  --color-warm-primary-hover: #092F6D;
+  --color-warm-tint: #E8F6FF;
 
   /* Elevation Shadows */
   --shadow-card: 0 4px 20px -2px rgba(11, 60, 93, 0.07);
@@ -796,3 +796,53 @@ html.no-js .reveal,
     transition: none !important;
   }
 }
+
+/* Ocean Breeze editorial layout */
+:root { --radius-card: 8px; --radius-btn: 6px; }
+.site-header { background: rgb(255 255 255 / 95%); border-bottom: 1px solid #c6d9e9; }
+.hero-wrapper { min-height: 0; background: #0B3D91; isolation: isolate; }
+.hero-background { left: auto; right: 0; width: 55%; object-position: center; }
+.hero-dark-overlay { background: linear-gradient(90deg,#0B3D91 36%,rgb(11 61 145 / 86%) 48%,transparent 70%); }
+.hero-content { width: 100%; padding-block: clamp(4rem,8vw,8rem); text-align: left; }
+.hero-content h1 { font-size: clamp(3rem,5.8vw,6rem); line-height: 1.03; letter-spacing: -.055em; font-weight: 500; }
+.hero-content h1 em { color: #7FE7D6; }
+.hero-content > div:first-child { border: 0; background: transparent; backdrop-filter: none; padding: 0; text-transform: uppercase; letter-spacing: .1em; font-size: .68rem; }
+.hero-content > div:first-child img { display: none; }
+.hero-content > div:first-child::before { content: ''; width: 2rem; height: 2px; background: #7FE7D6; }
+.hero-content > p { margin-inline: 0; max-width: min(46%,34rem); text-shadow: none; }
+.hero-content > p.italic { color: white; font-size: 1.125rem; margin-block: 1.15rem .75rem; }
+.hero-content > div:last-child { justify-content: flex-start; }
+.hero-content .btn-primary { background: #7FE7D6; color: #102c48; }
+.hero-content .btn-secondary-light { background: #0B3D91; color: white; }
+main section { scroll-margin-top: 5rem; }
+main section h2 { letter-spacing: -.04em; font-weight: 500; text-wrap: balance; line-height: 1.12; font-size: clamp(2rem,3.6vw,3.65rem); }
+.section-badge { border: 0; background: transparent; padding-inline: 0; color: #0B3D91; letter-spacing: .16em; }
+.section-badge::before { content: ''; width: 1.75rem; height: 2px; background: #3BA7F2; }
+main section > div > div.text-center.max-w-2xl { text-align: left; margin-inline: 0; }
+#about .oasis-card, #impact .oasis-card { box-shadow: none; border-radius: 0; border: 0; border-top: 2px solid #3BA7F2; background: transparent; }
+.unit-quote { border-color: #0B3D91; background: white; }
+#impact { background: #0B3D91; }
+#impact :is(h2,p,.section-badge) { color: white; }
+#impact .counter-value { color: #7FE7D6; }
+#impact article > div:first-child { display: none; }
+.gallery-card,.oasis-card { border-radius: 8px; }
+.gallery-card h3 { color: #0B3D91; }
+#contact { border-top: 4px solid #7FE7D6; background: #E8F6FF; }
+:focus-visible { outline: 3px solid #0B3D91; outline-offset: 3px; }
+.hero-content :focus-visible,#impact :focus-visible { outline-color: #7FE7D6; }
+@media(max-width:767px) {
+  .hero-wrapper { display: block; padding-top: clamp(10rem,49vw,21rem); }
+  .hero-background { width: 100%; height: clamp(12rem,57vw,24rem); top: 0; }
+  .hero-dark-overlay { background: linear-gradient(to bottom,transparent 65%,#0B3D91); height: clamp(12rem,57vw,24rem); }
+  .hero-content { padding-block: 1rem 2.5rem; }
+  .hero-content > p { max-width: 42rem; }
+  #impact .oasis-card { padding-inline: .25rem; }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .hero-content h1 { animation: ocean-enter .55s ease-out both; }
+  .reveal.revealed:nth-child(2) { transition-delay: 50ms; }
+  .reveal.revealed:nth-child(3) { transition-delay: 100ms; }
+}
+@keyframes ocean-enter { from { opacity: .2; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (min-width:1024px) { #mobile-menu-btn { display: none; } }
+@media (max-width:359px) { #navbar a.btn-icon { display: none; } }

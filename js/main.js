@@ -4,6 +4,17 @@
  */
 
 document.addEventListener('DOMContentLoaded', () => {
+  document.documentElement.classList.add('js');
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const heroFilm = document.querySelector('.hero-background');
+  const syncFilm = () => {
+    if (!heroFilm) return;
+    if (motion.matches) heroFilm.pause();
+    else heroFilm.play().catch(() => {});
+  };
+  syncFilm();
+  motion.addEventListener('change', syncFilm);
+
   function escapeHtml(str) {
     if (!str) return '';
     return String(str)
@@ -59,7 +70,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
   let releaseDrawerTrap = null;
   let lastActiveElementBeforeDrawer = null;
-  const desktopNavigation = window.matchMedia('(min-width: 768px)');
+  const desktopNavigation = window.matchMedia('(min-width: 1024px)');
 
   function openMobileMenu() {
     if (!mobileDrawer || !mobileDrawer.inert) return;
@@ -327,7 +338,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (initModalHighlights) {
       initModalHighlights.innerHTML = data.highlights
         .map(h => `<li class="flex items-start gap-2.5 text-sm font-medium text-[#132D46]">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check-circle-2 w-4 h-4 text-[#30AFFF] mt-0.5 shrink-0" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check-circle-2 w-4 h-4 text-[#3BA7F2] mt-0.5 shrink-0" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
           <span>${escapeHtml(h)}</span>
         </li>`)
         .join('');
@@ -925,15 +936,15 @@ document.addEventListener('DOMContentLoaded', () => {
       <article class="gallery-card group reveal revealed" data-gallery-index="${index}" tabindex="0" role="button" aria-label="View photo: ${escapeHtml(photo.title)}">
         <div class="gallery-thumb-wrapper">
           <img src="${escapeHtml(photo.thumb)}" alt="${escapeHtml(photo.alt)}" width="800" height="533" loading="lazy" class="group-hover:scale-105 transition-transform duration-500">
-          <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/95 backdrop-blur-sm text-[#0B3C5D] text-xs font-bold shadow-sm border border-[#E5EBF0]">
+          <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/95 backdrop-blur-sm text-[#0B3D91] text-xs font-bold shadow-sm border border-[#E5EBF0]">
             ${escapeHtml(photo.category)}
           </span>
-          <div class="absolute bottom-3 right-3 w-10 h-10 rounded-full bg-white/95 text-[#0B3C5D] flex items-center justify-center shadow-md opacity-90 group-hover:opacity-100 group-hover:scale-110 transition-all">
+          <div class="absolute bottom-3 right-3 w-10 h-10 rounded-full bg-white/95 text-[#0B3D91] flex items-center justify-center shadow-md opacity-90 group-hover:opacity-100 group-hover:scale-110 transition-all">
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-maximize-2 w-4 h-4" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" x2="14" y1="3" y2="10"/><line x1="3" x2="10" y1="21" y2="14"/></svg>
           </div>
         </div>
         <div class="p-5 flex-1 flex flex-col justify-between">
-          <h3 class="font-heading text-lg font-bold text-[#0B3C5D] leading-snug group-hover:text-[#30AFFF] transition-colors">
+          <h3 class="font-heading text-lg font-bold text-[#0B3D91] leading-snug group-hover:text-[#3BA7F2] transition-colors">
             ${escapeHtml(photo.title)}
           </h3>
           <p class="text-xs text-[#4B637A] mt-2 line-clamp-2 leading-relaxed">
