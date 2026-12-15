@@ -409,15 +409,6 @@ document.addEventListener('DOMContentLoaded', () => {
    */
   const galleryPhotos = [
     {
-      id: 1,
-      thumb: 'images/albums/gallery-1-thumb.webp',
-      full: 'images/albums/gallery-1-full.webp',
-      title: 'Hrudayathil Ennum - Farewell & Gratitude',
-      category: 'Fest',
-      alt: 'Oasis team gathering celebrating palliative service at GEC Idukki',
-      caption: 'Celebrating lifelong fellowship, empathy, and service with our student volunteers.'
-    },
-    {
       id: 2,
       thumb: 'images/albums/gallery-2-thumb.webp',
       full: 'images/albums/gallery-2-full.webp',
