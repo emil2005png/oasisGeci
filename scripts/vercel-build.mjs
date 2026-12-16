@@ -7,9 +7,13 @@ const production = 'https://oasis-geci.vercel.app/';
 await mkdir('public', { recursive: true });
 for (const file of ['index.html', '404.html', 'robots.txt', 'sitemap.xml']) {
   const source = await readFile(file, 'utf8');
-  const output = source
+  let output = source
     .replaceAll(baseUrl, production)
     .replace('<base href="/oasisGeci/">', '<base href="/">');
+  if (file === 'index.html') {
+    const verification = '<meta name="google-site-verification" content="97IF7XvzV45JFsb9tVVbMam8gjfu37hQBRQk3PuG-zc" />';
+    output = output.replace('</head>', `  ${verification}\n</head>`);
+  }
   await writeFile(`public/${file}`, output);
 }
 
