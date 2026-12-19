@@ -103,27 +103,7 @@ async function optimizeImages() {
   .toFile('images/og-image.jpg');
   console.log('Generated images/og-image.jpg (1200x630)');
 
-  // 4. Generate Favicons: favicon.svg, favicon.ico (png), apple-touch-icon.png
-  const faviconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-    <circle cx="32" cy="32" r="30" fill="#0B3C5D"/>
-    <path d="M32 14c-4.4 0-8 3.6-8 8 0 5 8 16 8 16s8-11 8-16c0-4.4-3.6-8-8-8z" fill="#D9532F"/>
-    <circle cx="32" cy="22" r="3.5" fill="#FFFFFF"/>
-    <path d="M20 48c0-6.6 5.4-12 12-12s12 5.4 12 12" fill="none" stroke="#30AFFF" stroke-width="4" stroke-linecap="round"/>
-  </svg>`;
-  fs.writeFileSync('favicon.svg', faviconSvg);
-  console.log('Generated favicon.svg');
-
-  await sharp(Buffer.from(faviconSvg))
-    .resize(180, 180)
-    .png()
-    .toFile('apple-touch-icon.png');
-  console.log('Generated apple-touch-icon.png (180x180)');
-
-  await sharp(Buffer.from(faviconSvg))
-    .resize(32, 32)
-    .png()
-    .toFile('favicon.ico');
-  console.log('Generated favicon.ico (32x32)');
+  await import('./oasis-favicons.mjs');
 }
 
 optimizeImages().catch(err => {
